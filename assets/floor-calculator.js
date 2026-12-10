@@ -70,7 +70,6 @@
     form.elements.namedItem('concrete_condition').value = condition;
     form.elements.namedItem('project_type').value = projectType;
     form.elements.namedItem('project_layout').value = layout;
-    form.elements.namedItem('source').value = formName === 'calculator-home-lead' ? 'Homepage calculator' : 'Pricing calculator';
     if (estimate) {
       byId('estimate-summary').textContent = system.label + ' · ' + areaLabel + ' · ' + estimate.rateRange + ' per sq ft before the project minimum.';
     }

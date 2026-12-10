@@ -33,7 +33,9 @@ exports.relayCalculatorLead = async function (formName, form) {
     project_layout: layout,
     project_size: describeProject(squareFeet, system, condition, projectType, layout),
     planning_range: estimate(system, squareFeet).range,
-    source: formName === 'calculator-home-lead' ? 'Homepage calculator' : 'Pricing calculator'
+    source: formName === 'calculator-home-lead' || form.get('source') === 'Homepage calculator'
+      ? 'Homepage calculator'
+      : 'Pricing calculator'
   };
 
   try {

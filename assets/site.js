@@ -33,6 +33,7 @@
       status.textContent='';
       try{
         var body=new URLSearchParams(new FormData(form));
+        body.set('form-name',form.getAttribute('name'));
         var result=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
         if(!result.ok)throw new Error('Submission unavailable');
         status.className='lead-success';

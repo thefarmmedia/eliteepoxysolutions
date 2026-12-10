@@ -74,6 +74,18 @@
 
 /* Glassy quote card edge so it reads against the moving background. */
 .hero-motion .hero-estimate{box-shadow:0 30px 80px rgba(0,10,20,.45),0 0 0 1px rgba(255,255,255,.6) inset}
+.hero-estimate-form .form-grid{gap:0 12px}
+.hero-estimate-form .field{margin-bottom:11px}
+.hero-estimate-form .field input,.hero-estimate-form .field select,.hero-estimate-form .field textarea{min-height:44px;padding:8px 10px}
+.hero-estimate-form .field textarea{min-height:70px}
+.hero-estimate-form button[type="submit"]{width:100%}
+.hero-estimate-form [data-form-status]:not(:empty){margin-top:10px}
+@media (max-width:650px){
+  .hero-estimate-form .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:380px){
+  .hero-estimate-form .form-grid{grid-template-columns:minmax(0,1fr)}
+}
 
 @media (max-width:760px){
   .hero-motion h1{font-size:clamp(2.5rem,11vw,3.6rem)}
