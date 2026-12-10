@@ -18,6 +18,10 @@
   if(load){var imgs=[].slice.call(document.querySelectorAll('.gallery-item'));var visible=24;function paint(){imgs.forEach(function(item,index){item.hidden=index>=visible;});load.hidden=visible>=imgs.length;}paint();load.addEventListener('click',function(){visible+=24;paint();});}
   var calculator=document.getElementById('floor-calculator');
   if(calculator){
+    var pricing=window.floorPricing;
+    var systemSelect=document.getElementById('floor-system');
+    var initialSystem=new URLSearchParams(window.location.search).get('system');
+    if(pricing.systems.some(function(system){return system.id===initialSystem;}))systemSelect.value=initialSystem;
     var garageSize=document.getElementById('garage-size');
     var sqft=document.getElementById('square-feet');
     var length=document.getElementById('length-ft');
@@ -36,32 +40,35 @@
     var floorHidden=document.getElementById('project-size-field');
     var leadSquareFeet=document.getElementById('lead-square-feet');
     var leadCondition=document.getElementById('lead-condition');
-    var currency=function(n){return n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});};
+    var leadService=document.getElementById('lead-service');
+    var sizeMessage='Enter a floor size greater than zero and no more than '+pricing.maximumSquareFeet.toLocaleString('en-US')+' square feet.';
     var recalc=function(){
       var lengthFeet=Number(length.value), widthFeet=Number(width.value);
       if(dimensionsMode){
-        sqft.value=lengthFeet>0&&widthFeet>0?String(Math.round(lengthFeet*widthFeet*100)/100):'';
+        var measuredArea=lengthFeet*widthFeet;
+        sqft.value=lengthFeet>0&&widthFeet>0&&Number.isFinite(measuredArea)?String(Number(measuredArea.toPrecision(12))):'';
       }
       var area=Number(sqft.value);
+      var system=pricing.systems.find(function(item){return item.id===systemSelect.value;});
       sizeError.textContent='';
       reveal.hidden=true;
       price.textContent='';
       leadSquareFeet.value='';
       leadCondition.value=condition.options[condition.selectedIndex].text;
-      if(!Number.isFinite(area)||area<50){
+      leadService.value=system.service;
+      if(!Number.isFinite(area)||area<=0||area>pricing.maximumSquareFeet){
         price.textContent='Add your dimensions';
-        summary.textContent='Enter your floor size to see a flake epoxy estimate.';
+        summary.textContent='Enter your floor size to see an estimate.';
         details.hidden=true;quoteHidden.value='';floorHidden.value='';
         return;
       }
       leadSquareFeet.value=area;
-      var low=area*6, high=area*8;
-      var range=currency(low)+' – '+currency(high);
-      summary.textContent='Flake epoxy at $6–$8 per sq ft. The final quote may vary based on prep, repair and concrete condition.';
+      var estimate=pricing.estimate(system,area);
+      summary.textContent=system.label+' at '+estimate.rateRange+' per sq ft, with a '+pricing.minimumCharge+' project minimum.';
       details.hidden=false;
       sqftOut.textContent=area.toLocaleString()+' sq ft';
-      quoteHidden.value=range;
-      floorHidden.value=area+' square feet, flake epoxy; '+condition.options[condition.selectedIndex].text;
+      quoteHidden.value=estimate.range;
+      floorHidden.value=area+' square feet, '+system.service+'; '+leadCondition.value;
     };
     garageSize.addEventListener('change',function(){
       dimensionsMode=false;
@@ -70,6 +77,7 @@
       width.value='';
       recalc();
     });
+    systemSelect.addEventListener('change',recalc);
     [sqft,length,width,condition].forEach(function(el){
       el.addEventListener('input',function(){
         if(el!==condition)garageSize.value='';
@@ -80,7 +88,7 @@
     });
     continueButton.addEventListener('click',function(){
       if(!quoteHidden.value){
-        sizeError.textContent='Enter a floor size of at least 50 square feet to continue.';
+        sizeError.textContent=sizeMessage;
         sqft.focus();
         return;
       }
@@ -91,6 +99,13 @@
     recalc();
   }
   document.querySelectorAll('form[data-async-lead]').forEach(function(form){
+    var serviceField=form.querySelector('select[name="service"]');
+    if(serviceField){
+      var requestedService=new URLSearchParams(window.location.search).get('service');
+      if(Array.from(serviceField.options).some(function(option){return option.value===requestedService;})){
+        serviceField.value=requestedService;
+      }
+    }
     form.addEventListener('submit',async function(e){
       e.preventDefault();var submit=form.querySelector('[type=submit]');var status=form.querySelector('[data-form-status]');
       if(!form.reportValidity())return;
@@ -98,7 +113,7 @@
       var submittedRange=isCalculator?quoteHidden.value:'';
       if(isCalculator&&!submittedRange){
         status.className='lead-error';
-        status.textContent='Enter a floor size of at least 50 square feet to get an estimate.';
+        status.textContent=sizeMessage;
         sqft.focus();
         return;
       }
@@ -113,7 +128,7 @@
         status.className='lead-success';
         if(isCalculator){
           status.textContent='Thanks — your request was submitted.';
-          if(quoteHidden.value===submittedRange&&body.get('square_feet')===leadSquareFeet.value&&body.get('concrete_condition')===leadCondition.value){
+          if(quoteHidden.value===submittedRange&&body.get('square_feet')===leadSquareFeet.value&&body.get('concrete_condition')===leadCondition.value&&body.get('service')===leadService.value){
             price.textContent=submittedRange;
             reveal.hidden=false;
             reveal.setAttribute('tabindex','-1');

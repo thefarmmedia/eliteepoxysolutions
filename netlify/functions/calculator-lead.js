@@ -1,3 +1,4 @@
+const { systems, estimate, maximumSquareFeet } = require('../../assets/floor-pricing.js');
 const calculatorForms = new Set(['calculator-lead', 'calculator-home-lead']);
 
 exports.handler = async function (event) {
@@ -7,13 +8,14 @@ exports.handler = async function (event) {
   const form = new URLSearchParams(event.body);
   const formName = form.get('form-name');
   const squareFeet = Number(form.get('square_feet'));
+  const system = systems.find(({ service }) => service === form.get('service'));
   const name = (form.get('name') || '').trim();
   const phone = (form.get('phone') || '').trim();
   const email = (form.get('email') || '').trim();
   const city = (form.get('city') || '').trim();
   if (!calculatorForms.has(formName) || form.get('bot-field') ||
       !name || !phone || !city || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) ||
-      !Number.isFinite(squareFeet) || squareFeet < 50 || squareFeet > 1000000) {
+      !system || !Number.isFinite(squareFeet) || squareFeet <= 0 || squareFeet > maximumSquareFeet) {
     return { statusCode: 400 };
   }
 
@@ -24,17 +26,14 @@ exports.handler = async function (event) {
   }
 
   const condition = form.get('concrete_condition') || '';
-  const currency = new Intl.NumberFormat('en-US', {
-    style: 'currency', currency: 'USD', maximumFractionDigits: 0
-  });
   const lead = {
     name, phone, email, city,
-    service: form.get('service'),
+    service: system.service,
     message: form.get('message'),
     square_feet: String(squareFeet),
     concrete_condition: condition,
-    project_size: squareFeet + ' square feet, flake epoxy; ' + condition,
-    planning_range: currency.format(squareFeet * 6) + ' – ' + currency.format(squareFeet * 8),
+    project_size: squareFeet + ' square feet, ' + system.service + '; ' + condition,
+    planning_range: estimate(system, squareFeet).range,
     source: formName === 'calculator-home-lead' ? 'Homepage calculator' : 'Pricing calculator'
   };
 
