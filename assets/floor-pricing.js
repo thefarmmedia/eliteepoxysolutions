@@ -27,7 +27,11 @@
     };
   }
 
-  const pricing = { systems, estimate, maximumSquareFeet, minimumCharge: currency.format(minimumProjectCharge) };
+  function describeProject(squareFeet, system, condition, projectType, layout) {
+    return [squareFeet + ' square feet, ' + system.service, condition, projectType, layout].filter(Boolean).join('; ');
+  }
+
+  const pricing = { systems, estimate, describeProject, maximumSquareFeet, minimumCharge: currency.format(minimumProjectCharge) };
   if (typeof module === 'object' && module.exports) {
     module.exports = pricing;
   } else {

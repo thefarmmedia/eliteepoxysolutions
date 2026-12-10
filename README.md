@@ -21,4 +21,6 @@ The homepage and pricing page estimate six services. Both displays and the calcu
 ## Deployment
 Netlify-compatible root directory, no build command, publish directory ".". Netlify Forms lead forms require enabling Forms/notifications and an end-to-end submission check. A GitHub merge does not automatically configure domain, DNS, or hosting.
 
-Calculator quote requests are sent directly to LeadConnector by the calculator-lead function. Set CALCULATOR_LEAD_WEBHOOK_URL in the Netlify site's Functions environment and redeploy. Verify a test quote unlocks the estimate and appears in the LeadConnector workflow.
+In the Netlify project, open **Forms**, enable form detection if needed, and deploy this revision. Submit one estimate from the homepage and one from the pricing page. Confirm that the range appears after submission and both records appear under **Forms** as `calculator-home-lead` and `calculator-lead`. Each record should contain the service, square footage, estimate, project type, layout, slab condition and contact details.
+
+To keep forwarding leads to LeadConnector, set `CALCULATOR_LEAD_WEBHOOK_URL` in the Netlify project's Functions environment and deploy. The `submission-created` function sends verified calculator submissions to that webhook. Check for the same two records in the LeadConnector workflow. Netlify Forms keeps the original submissions.
