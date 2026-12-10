@@ -2,7 +2,12 @@
 (function(){
   'use strict';
   var menu=document.getElementById('menu-button'), nav=document.getElementById('site-nav');
-  if(menu&&nav){menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';});}
+  if(menu&&nav){
+    menu.addEventListener('click',function(){var open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));menu.textContent=open?'✕':'☰';});
+    nav.addEventListener('click',function(event){
+      if(nav.classList.contains('open')&&event.target.closest('a[href^="#"]'))menu.click();
+    });
+  }
   var lightbox=document.querySelector('.lightbox');
   if(lightbox){
     var lbimg=lightbox.querySelector('img');
