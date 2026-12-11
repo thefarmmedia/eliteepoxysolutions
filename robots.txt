@@ -1,3 +1,4 @@
 User-agent: *
 Allow: /
-Sitemap: https://eliteepoxysolutionsva.com/sitemap.xml
+
+Sitemap: https://eliteepoxysolutions.netlify.app/sitemap.xml
