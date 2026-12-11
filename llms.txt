@@ -1,0 +1,23 @@
+# Elite Epoxy Solutions
+
+> A locally owned concrete coatings company in Dinwiddie County, Virginia, serving Greater Richmond, the Tri-Cities and surrounding Central Virginia communities.
+
+Base URL: https://eliteepoxysolutions.netlify.app/
+
+Elite Epoxy Solutions, LLC installs full-broadcast flake, solid color epoxy, metallic epoxy and quartz flooring. It also offers concrete grinding, grind and seal, polished concrete and Stone Wrap coatings. Call +1-804-878-7723 to discuss a project.
+
+## Services and estimates
+
+- [Flooring services](/services): Compare residential and commercial concrete flooring options.
+- [Full-broadcast flake](/service-flake): Two-day installation process, cure times and warranty terms.
+- [Commercial flooring](/commercial-flooring): Flooring options for businesses and working facilities.
+- [Builders and contractors](/builders-contractors): Coating services for new construction and remodels.
+- [Pricing calculator](/calculator): Planning estimates for six services, with a $1,500 project minimum.
+- [Request a free estimate](/contact): Contact information and project inquiry form.
+
+## Company and project information
+
+- [Service areas](/service-areas): Communities served in Central Virginia.
+- [Project gallery](/gallery): Photos from the company’s completed projects.
+- [Frequently asked questions](/faq): Pricing, installation, warranty, and floor care.
+- [About](/about): The company and its owner.
