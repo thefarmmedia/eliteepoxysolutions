@@ -74,6 +74,44 @@
 
 /* Glassy quote card edge so it reads against the moving background. */
 .hero-motion .hero-estimate{box-shadow:0 30px 80px rgba(0,10,20,.45),0 0 0 1px rgba(255,255,255,.6) inset}
+.hero-motion>.container{
+  grid-template-areas:"intro estimate" "followup estimate";
+  grid-template-rows:1fr 1fr;
+  gap:18px clamp(24px,5vw,70px);
+  text-align:center;
+}
+.hero-motion .hero-inner{grid-area:intro;align-self:end;margin-inline:auto}
+.hero-motion .hero-inner .lead{margin:0 auto;text-wrap:pretty}
+.hero-motion .hero-followup{grid-area:followup;align-self:start}
+.hero-motion .hero-perks,.hero-motion .hero-followup .btn-row{justify-content:center}
+.hero-estimate-form{grid-area:estimate;width:100%;margin-inline:auto;scroll-margin-top:96px}
+.hero-estimate-form .form-grid{gap:0 12px}
+.hero-estimate-form .field{margin-bottom:11px}
+.hero-estimate-form .field input,.hero-estimate-form .field select,.hero-estimate-form .field textarea{min-height:44px;padding:8px 10px}
+.hero-estimate-form .field textarea{min-height:70px}
+.hero-estimate-form button[type="submit"]{width:100%}
+.hero-estimate-form [data-form-status]:not(:empty){margin-top:10px}
+@media (max-width:920px){
+  .hero-motion>.container{
+    grid-template-columns:minmax(0,1fr);
+    grid-template-areas:"intro" "estimate" "followup";
+    grid-template-rows:auto;
+    gap:22px;
+    padding:32px 0;
+  }
+  .hero-motion .hero-estimate-form{max-width:500px}
+  .hero-motion .hero-perks{margin:0 0 18px}
+}
+@media (max-width:650px){
+  .hero-motion h1[data-enter]{font-size:clamp(2.15rem,8.5vw,3.4rem);animation:none;color:white;background:none}
+  .hero-motion .hero-inner [data-enter]{opacity:1;transform:none;animation:none}
+  .hero-estimate-form{padding:18px}
+  .hero-estimate-form h2{margin-bottom:12px}
+  .hero-estimate-form .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:350px){
+  .hero-estimate-form .form-grid{grid-template-columns:minmax(0,1fr)}
+}
 
 @media (max-width:760px){
   .hero-motion h1{font-size:clamp(2.5rem,11vw,3.6rem)}
