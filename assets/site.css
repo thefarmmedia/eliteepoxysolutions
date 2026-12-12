@@ -88,7 +88,7 @@ html { scroll-padding-top: 96px; }
 .nav-wrap, .nav-main, .nav-link, .nav-item > button, .call-link {
   display: flex; align-items: center; font-size: .935rem; font-weight: 700; color: var(--navy);
 }
-.nav-wrap { height: 84px; gap: clamp(16px,2vw,36px); }
+.nav-wrap { height: 84px; gap: clamp(16px,2vw,26px); }
 .nav-wrap .brand { margin-right: auto; }
 .nav-wrap img { width: auto; height: 66px; }
 .nav-wrap .brand { flex-shrink: 0; }
@@ -114,7 +114,7 @@ html { scroll-padding-top: 96px; }
   .nav-link, .nav-item > button, .call-link, .nav-cta { font-size: .875rem; }
   .nav-cta { padding: 13px; white-space: nowrap; }
 }
-@media (min-width:1051px) and (max-width:1140px) { .nav-wrap { width: 96%; gap: 12px; } }
+@media (min-width:1051px) and (max-width:1190px) { .nav-wrap { width: 96%; gap: 12px; } }
 @media (max-width:1050px) {
   html { scroll-padding-top: 80px; }
   .nav-wrap { height: 68px; gap: 14px; }
