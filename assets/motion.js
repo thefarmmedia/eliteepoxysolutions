@@ -42,7 +42,7 @@
     '.grid-2 > div > *', '.grid-2 > aside > *', '.prose > *', '.content-layout > aside',
     '.section > .container > .eyebrow', '.section > .container > h2', '.section > .container > p',
     '.card', '.coverage-group', '.faq-item', '.photo-strip > a', '.gallery-item', '.finish-card',
-    '.finish-pigment', '.form-panel', '.trust-grid > div', '.section-action', '.text-center',
+    '.finish-pigment', '.form-panel', '.section-action', '.text-center',
     '.photo-frame', '.footer-grid > div', '.quote-promo .split > *'
   ].join(',');
   var excluded = '.hero, .page-hero, .main-header, .lightbox, dialog, .calculator-flow';
@@ -63,12 +63,12 @@
       if (!entry.isIntersecting) return;
       var el = entry.target;
       io.unobserve(el);
-      var delay = Math.min(batch++, 6) * 80;
+      var delay = Math.min(batch++, 4) * 50;
       el.style.setProperty('--rd', delay + 'ms');
       el.classList.add('is-in');
       setTimeout(function () { finish(el); }, delay + 1200);
     });
-  }, { rootMargin: '0px 0px -8% 0px' });
+  }, { rootMargin: '0px 0px 70px 0px' });
 
   var fold = window.innerHeight * 0.92;
   targets.forEach(function (el) {
