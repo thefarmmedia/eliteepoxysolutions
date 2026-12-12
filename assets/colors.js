@@ -25,6 +25,19 @@ for (const button of swatches) {
     previewSwatch.style.background = button.dataset.gradient || '';
     previewImage.hidden = !button.dataset.image;
     if (button.dataset.image) previewImage.src = button.dataset.image;
+    const name = button.querySelector('strong').textContent;
+    const service = button.closest('[data-finish-group="metallic"]') ? 'Metallic epoxy' : 'Flake epoxy';
+    preview.querySelector('a').href = '/contact?' + new URLSearchParams({ service, sample: name }) + '#contact-estimate';
     preview.showModal();
   });
+}
+
+const sample = new URLSearchParams(location.search).get('sample');
+if (sample) {
+  const match = Array.from(swatches).find(button => button.querySelector('strong').textContent === sample);
+  if (match) {
+    match.scrollIntoView({ block: 'center', behavior: 'instant' });
+    match.focus({preventScroll:true});
+    match.click();
+  }
 }
